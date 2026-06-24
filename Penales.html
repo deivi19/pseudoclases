@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penales: Colombia vs Francia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="score-container">
+        <div class="team-score">COLOMBIA: <span id="col-score">0</span></div>
+        <div class="round-indicator" id="round-text">Ronda: 1/5</div>
+        <div class="team-score">FRANCIA: <span id="fra-score">0</span></div>
+    </div>
+
+    <div class="dashboard">
+        <div class="control-group">
+            <label for="player-select">Cobrador:</label>
+            <select id="player-select">
+                </select>
+        </div>
+        <div class="control-group">
+            <label for="target-select">Zona de Definición:</label>
+            <select id="target-select">
+                <option value="top-left">Escuadra Izquierda</option>
+                <option value="top-right">Escuadra Derecha</option>
+                <option value="center">Centro</option>
+                <option value="bottom-left">Palo Izquierdo</option>
+                <option value="bottom-right">Palo Derecho</option>
+            </select>
+        </div>
+        <button id="shoot-btn">¡Cobrar Penal!</button>
+    </div>
+
+    <div class="message-board" id="message-board">¡Inicia el partido! Tira Colombia.</div>
+
+    <div class="stadium-wrapper">
+        <div class="stadium-pitch">
+            <div class="player-lineup" id="active-player-display">
+                <div class="player-card col-theme" id="player-card">
+                    <img id="player-img" src="https://ui-avatars.com/api/?name=James+R&background=f1c40f" class="player-img">
+                    <span class="player-name" id="player-name">10. J. Rodríguez</span>
+                </div>
+            </div>
+
+            <div class="penalty-area">
+                <div class="ball" id="game-ball"></div>
+            </div>
+
+            <div class="goal-container">
+                <div class="goal-mesh">
+                    <div class="goalkeeper" id="goalkeeper">
+                        <img src="https://ui-avatars.com/api/?name=Mike+M&background=0984e3&color=fff" class="gk-img">
+                        <span>M. Maignan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de Pseudoclases CSS</title>
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h2>Ejemplo de Pseudoclases</h2>
+
+    <div class="form-group">
+        <label for="campo">Campo de texto (:focus y :focus-within):</label><br>
+        <input type="text" id="campo" placeholder="Haz clic aquí">
+    </div>
+
+    <br>
+
+    <button class="btn">Botón (:hover y :active)</button>
+
+    <br><br>
+
+    <button class="special-btn">Botón (:focus-visible)</button>
+    <p><small>Nota: Usa la tecla "Tab" para navegar hasta el segundo botón.</small></p>
+
+
+    <h2>Demostración de estados de enlaces</h2>
+    
+    <ul>
+        <li><a href="#" class="estado-link">Estado :link (Normal)</a></li>
+        
+        <li><a href="https://google.com" class="estado-visited">Estado :visited (Ya visitado)</a></li>
+        
+        <li><a href="#" class="estado-hover">Estado :hover (Pasando el ratón)</a></li>
+        
+        <li><a href="#" class="estado-active">Estado :active (Siendo presionado)</a></li>
+    </ul>
+
+    <nav>
+        <a href="index.html" class="lang-link">ES</a>
+        <a href="index-en.html" class="lang-link">EN</a>
+        <a href="index-fr.html" class="lang-link">FR</a>
+    </nav>
+
+    <h1>Bienvenido</h1>
+    <p>Esta es la página en español.</p>
+
+    <div class="contenedor">
+        <input type="text" class="mi-input" placeholder="Escribe aquí...">
+        <button class="mi-boton">Enviar</button>
+    </div>
+
+    <ul class="lista-ejemplo">
+    <li>Elemento 1 (Primero)</li>
+    <li>Elemento 2</li>
+    <li>Elemento 3</li>
+    <li>Elemento 4</li>
+    <li>Elemento 5 (Último)</li>
+</ul>
+<br>
+    <ul class="lista-ejemplo2">
+    <li>Elemento 1</li>
+    <li>Elemento 2</li>
+    <li>Elemento 3</li>
+    <li>Elemento 4</li>
+    <li>Elemento 5</li>
+    <li>Elemento 6</li>
+</ul>
+<br>
+
+<ul class="lista">
+    <li>Elemento 1</li>
+    <li class="destacado">Elemento Destacado 1</li>
+    <li>Elemento 3</li>
+    <li class="destacado">Elemento Destacado 2</li>
+    <li>Elemento 5</li>
+    <li class="destacado">Elemento Destacado 3</li>
+</ul>
+
+<section class="contenido">
+    <h2>Título del Artículo</h2> <p>Párrafo 1</p>
+    <p>Párrafo 2</p>
+    <p>Párrafo 3</p>
+    <h3>Subtítulo</h3>
+    <p>Párrafo 4 (Último párrafo)</p>
+</section>
+    <br>
+<section class="caja-de-contenido">
+    <p>Párrafo 1</p>
+    <span>Nota 1</span>
+    <p>Párrafo 2</p>
+    <p>Párrafo 3</p>
+    <p>Párrafo 4</p>
+    <span>Nota 2</span>
+    <p>Párrafo 5</p>
+</section>
+
+<div class="contenedor">
+    <div class="unico">Soy único</div>
+</div>
+
+<div class="contenedor">
+    <p>Párrafo 1</p>
+    <p>Párrafo 2</p>
+</div>
+<br>
+<div class="contenedor">
+    <h2>Título Único</h2>
+    <p>Párrafo hermano</p>
+</div>
+<br>
+<div class="caja">Hola</div>
+<div class="caja"></div> <div class="caja">  </div> <div class="caja"></div>
+
+
+<div class="consola">
+        <h1>Ciber-Detective OS v2.0</h1>
+        
+        <input type="radio" name="juego" id="error" class="oculto">
+        <input type="radio" name="juego" id="pass1" class="oculto">
+        <input type="radio" name="juego" id="pass2" class="oculto">
+        <input type="radio" name="juego" id="pass3" class="oculto">
+        <input type="radio" name="juego" id="pass4" class="oculto">
+
+        <div class="pantalla-error">
+            <h2>🚨 ¡SISTEMA BLOQUEADO! 🚨</h2>
+            <p>Se ha enviado una alerta a la central. Evidencia incorrecta.</p>
+            <button onclick="location.reload()" class="btn-neon reiniciar">Reiniciar Terminal</button>
+        </div>
+
+        <div class="nivel n1">
+            <div class="pista">Fase 1: Localiza al líder infiltrado en el nodo central <span>:nth-child(5)</span></div>
+            <div class="cuadricula-3x3">
+                <label for="error"><img src="https://picsum.photos/id/64/120" alt="1"></label>
+                <label for="error"><img src="https://picsum.photos/id/65/120" alt="2"></label>
+                <label for="error"><img src="https://picsum.photos/id/74/120" alt="3"></label>
+                <label for="error"><img src="https://picsum.photos/id/84/120" alt="4"></label>
+                <label for="pass1" class="objetivo"><img src="https://picsum.photos/id/102/120" alt="5"></label>
+                <label for="error"><img src="https://picsum.photos/id/111/120" alt="6"></label>
+                <label for="error"><img src="https://picsum.photos/id/122/120" alt="7"></label>
+                <label for="error"><img src="https://picsum.photos/id/133/120" alt="8"></label>
+                <label for="error"><img src="https://picsum.photos/id/144/120" alt="9"></label>
+            </div>
+        </div>
+
+        <div class="nivel n2">
+            <div class="pista">Fase 2: Cortocircuita el tercer contenedor de datos válido <span>label:nth-of-type(3)</span></div>
+            <div class="mezcla-bloques">
+                <div class="decoy-data">[SERVER CORRUPTO]</div> 
+                <label for="error"><img src="https://picsum.photos/id/201/120" alt="1"></label>
+                <div class="decoy-data">[FIREWALL ACTIVE]</div>
+                <label for="error"><img src="https://picsum.photos/id/202/120" alt="2"></label>
+                <label for="pass2" class="objetivo"><img src="https://picsum.photos/id/203/120" alt="3"></label>
+                <label for="error"><img src="https://picsum.photos/id/204/120" alt="4"></label>
+            </div>
+        </div>
+
+        <div class="nivel n3">
+            <div class="pista">Fase 3: Analiza el penúltimo elemento del flujo dinámico <span>:nth-last-child(2)</span></div>
+            <div class="linea-temporal">
+                <label for="error"><img src="https://picsum.photos/id/310/120" alt="1"></label>
+                <label for="error"><img src="https://picsum.photos/id/311/120" alt="2"></label>
+                <label for="error"><img src="https://picsum.photos/id/312/120" alt="3"></label>
+                <label for="pass3" class="objetivo"><img src="https://picsum.photos/id/313/120" alt="4"></label>
+                <label for="error"><img src="https://picsum.photos/id/314/120" alt="5"></label>
+            </div>
+        </div>
+
+        <div class="nivel n4">
+            <div class="pista">Fase Final: Inyéctale el virus al sector de memoria que está vacío <span>:empty</span></div>
+            <div class="sectores">
+                <label for="error" class="sector-lleno">Sector A</label>
+                <label for="error" class="sector-lleno">Sector B</label>
+                <label for="pass4" class="sector-vacio"></label>
+                <label for="error" class="sector-lleno">Sector D</label>
+            </div>
+        </div>
+
+        <div class="nivel victoria">
+            <h2>🏆¡ACCESO TOTAL CONCEDIDO!🏆</h2>
+            <p>Has descifrado la arquitectura del DOM con CSS puro.</p>
+            <div class="animacion-exito">CORE_DECRYPTED_SUCCESS</div>
+        </div>
+    </div>
+
+    <div class="mi-formulario-seguro">
+    <div class="control-fila">
+        <input type="checkbox" id="check-ejemplo">
+        <label for="check-ejemplo">Checkbox Indeterminado</label>
+    </div>
+
+    <div class="control-fila radio-indeterminado">
+        <input type="radio" name="grupo" id="r1">
+        <label for="r1">Radio Simulado</label>
+    </div>
+
+    <div class="control-fila">
+        <select class="selector-seguro">
+            <option value="" disabled selected>Seleccione...</option>
+            <option>Opción 1</option>
+        </select>
+    </div>
+</div>
+
+<div class="bloque-control">
+    <input type="checkbox" id="interruptor" class="checkbox-oculto">
+    
+    <button class="btn-estilizado">Botón de Acción</button>
+    
+    <label for="interruptor" class="etiqueta">
+        Activar / Desactivar
+    </label>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,423 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px;
+    background-color: #f9f9f9;
+}
+
+h2 {
+    color: #333;
+}
+
+.container {
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+/* 1. :hover - Se activa al pasar el cursor */
+.btn {
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* 2. :active - Se activa al hacer clic */
+.btn:active {
+    transform: scale(0.95);
+    background-color: #004494;
+}
+
+/* 3. :focus - Se activa al seleccionar el input */
+input:focus {
+    outline: none;
+    border: 2px solid #ff9800;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* 4. :focus-within - Se activa si un hijo tiene el foco */
+.form-group:focus-within {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border: 2px dashed #007bff;
+    border-radius: 8px;
+}
+
+/* 5. :focus-visible - Accesibilidad por teclado */
+.special-btn {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+}
+
+.special-btn:focus-visible {
+    outline: 3px solid #ff0000;
+    outline-offset: 2px;
+}
+
+
+ul { list-style: none; }
+li { margin: 15px 0; }
+
+/* 1. Ejemplo de :link */
+.estado-link:link {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* 2. Ejemplo de :visited */
+.estado-visited:visited {
+    color: #6f42c1;
+    text-decoration: line-through; /* Decoración extra para identificarlo */
+}
+
+/* 3. Ejemplo de :hover (forzado con una clase) */
+.estado-hover:hover {
+    color: #ff5722;
+    background-color: #ffe0b2;
+    padding: 5px;
+}
+
+/* 4. Ejemplo de :active (forzado con una clase) */
+.estado-active:active {
+    color: #d32f2f;
+    font-style: italic;
+    text-decoration: underline;
+}
+
+body { font-family: sans-serif; padding: 20px; }
+nav { display: flex; gap: 15px; background: #eee; padding: 10px; }
+
+.lang-link {
+    color: blue;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+}
+
+.lang-link:hover { background: #333; color: white; }
+
+/* Este es el estilo para el botón del idioma actual */
+.active {
+    background-color: #333;
+    color: white;
+    border-radius: 4px;
+}
+
+.mi-input {
+    padding: 10px;
+    border: 2px solid #ccc;
+    transition: all 0.3s ease;
+    text-align: left; /* Alineación inicial */
+}
+
+.mi-input:hover {
+    text-align: right; /* Esto mueve el cursor y el texto a la derecha */
+    border-color: #007bff;
+}
+
+/* Botón: Cambio visual con :hover */
+.mi-boton {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mi-boton:hover {
+    background-color: #0056b3;
+}
+
+.lista-ejemplo li:first-child {
+    background-color: #d1e7dd;
+    font-weight: bold;
+}
+
+/* 2. :last-child: Selecciona el último hijo del contenedor */
+.lista-ejemplo li:last-child {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* 3. :nth-child: Selecciona elementos específicos (ej. los pares) */
+.lista-ejemplo li:nth-child(even) {
+    background-color: #fff3cd;
+}
+
+.lista-ejemplo2 li:nth-child(2n) {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* 2. Usando 2n+1 (Equivalente a impares) */
+/* Selecciona los elementos 1, 3, 5... */
+.lista-ejemplo2 li:nth-child(2n+1) {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* 3. Primer y último hijo para comparar */
+.lista-ejemplo2 li:first-child { border: 2px solid blue; }
+.lista-ejemplo2 li:last-child { border: 2px solid red; }
+
+.lista li:nth-child(2 of .destacado) {
+    background-color: yellow; /* Resalta el 2º destacado */
+    font-weight: bold;
+}
+
+.contenido p:first-of-type {
+    color: blue;
+    font-weight: bold;
+}
+
+/* 2. :last-of-type: Selecciona el último <p> que encuentre,
+      ignorando que al final pueda haber otros tipos de etiquetas */
+.contenido p:last-of-type {
+    color: red;
+    font-weight: bold;
+}
+
+/* 1. nth-of-type: Selecciona el 2º párrafo de la lista, ignorando los span */
+.caja-de-contenido p:nth-of-type(2) {
+    background-color: lightblue;
+}
+
+/* 2. nth-last-of-type: Selecciona el 2º párrafo empezando desde el final */
+.caja-de-contenido p:nth-last-of-type(1) {
+    border: 2px solid red;
+}
+
+/* 1. :only-child: Se aplica solo si el div es el ÚNICO hijo en el padre */
+.contenedor div:only-child {
+    background-color: lightgreen;
+}
+
+/* 2. :only-of-type: Se aplica si es el único de su tipo (p), 
+      aunque haya otros elementos de diferente tipo (como h2) */
+.contenedor p:only-of-type {
+    color: red;
+    font-weight: bold;
+}
+
+/* 3. El h2 del tercer ejemplo sí se verá afectado porque es el único h2 */
+.contenedor h2:only-of-type {
+    text-decoration: underline;
+}
+
+
+/* Selecciona divs vacíos y les da un estilo visual */
+.caja:empty {
+    background-color: #ffcccc;
+    border: 2px dashed red;
+    height: 50px;
+    width: 200px;
+}
+
+/* Opcional: añadir un mensaje usando CSS */
+.caja:empty::after {
+    content: "¡Contenido faltante!";
+    color: red;
+    font-size: 12px;
+}
+
+.consola {
+    background: #12141c;
+    padding: 40px;
+    border: 2px solid #00f2fe;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+    text-align: center;
+    width: 650px;
+}
+
+h1 { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); margin-top: 0; }
+
+.pista {
+    background: #0d0e15;
+    padding: 15px;
+    font-size: 1.05rem;
+    border-left: 4px solid #4facfe;
+    margin-bottom: 25px;
+    text-align: left;
+}
+.pista span { color: #ff9f43; font-weight: bold; }
+
+/* REGLAS COMPARTIDAS PARA IMÁGENES */
+label {
+    cursor: pointer;
+    border: 2px solid #23273a;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.25s ease-in-out;
+    display: block;
+}
+label:hover {
+    transform: translateY(-5px);
+    border-color: #00f2fe;
+    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+}
+img { width: 100%; height: 120px; object-fit: cover; display: block; filter: brightness(0.5); transition: 0.3s; }
+label:hover img { filter: brightness(1); }
+
+/* LAYOUTS ESPECÍFICOS DE CADA NIVEL */
+.cuadricula-3x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.linea-temporal { display: flex; gap: 12px; justify-content: center; }
+
+.mezcla-bloques {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.decoy-data {
+    background: #22141c;
+    color: #ff4d4d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #ff4d4d;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* DISEÑO DE SECTORES DEL NIVEL 4 */
+.sectores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.sector-lleno {
+    background: #1b1f38;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #535c68;
+}
+.sector-vacio:empty {
+    background: #2c2c54;
+    height: 80px;
+    border: 2px dashed #ff9f43;
+}
+
+/* ========================================= */
+/* MÁQUINA DE ESTADOS DINÁMICA (CSS PURO)    */
+/* ========================================= */
+.oculto { display: none; }
+.pantalla-error, .n2, .n3, .n4, .victoria { display: none; }
+
+/* Control del Flujo de Avance Progresivo */
+#pass1:checked ~ .n2 { display: block; }
+#pass1:checked ~ .n1 { display: none; }
+
+#pass2:checked ~ .n3 { display: block; }
+#pass2:checked ~ .n2 { display: none; }
+
+#pass3:checked ~ .n4 { display: block; }
+#pass3:checked ~ .n3 { display: none; }
+
+#pass4:checked ~ .victoria { display: block; }
+#pass4:checked ~ .n4 { display: none; }
+
+/* Control del Estado de Error Globals */
+#error:checked ~ .pantalla-error { display: block; }
+#error:checked ~ .n1, #error:checked ~ .n2, #error:checked ~ .n3, #error:checked ~ .n4 { display: none; }
+
+/* Pantallas Finales */
+.pantalla-error h2 { color: #ff004c; text-shadow: 0 0 10px rgba(255, 0, 76, 0.4); }
+.btn-neon {
+    background: transparent; border: 2px solid #ff004c; color: #ff004c;
+    padding: 12px 24px; cursor: pointer; font-family: inherit; font-weight: bold; margin-top: 20px;
+}
+/* ¡FIXED! Se eliminó el '#' antes de white */
+.btn-neon:hover { background: #ff004c; color: white; box-shadow: 0 0 15px #ff004c; }
+
+.victoria h2 { color: #00ff66; text-shadow: 0 0 15px rgba(0, 255, 102, 0.5); }
+.animacion-exito { color: #00ff66; font-size: 1.2rem; letter-spacing: 3px; margin-top: 20px; }
+
+.mi-formulario-seguro {
+    box-sizing: border-box;
+    max-width: 300px; /* Tamaño máximo para que no se deforme */
+    margin: 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.mi-formulario-seguro .control-fila {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Checkbox (Nativo) */
+.mi-formulario-seguro input[type="checkbox"]:indeterminate {
+    accent-color: #eab308;
+}
+
+/* Radio (Simulado) */
+.mi-formulario-seguro .radio-indeterminado {
+    border: 1px dashed #eab308;
+    background: #fefce8;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+/* Select (Estilizado) */
+.mi-formulario-seguro .selector-seguro {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Evita que el select se deforme en móviles */
+.mi-formulario-seguro .selector-seguro:invalid {
+    color: #999;
+}
+
+
+/* Contenedor */
+.bloque-control { display: flex; align-items: center; gap: 10px; padding: 20px; }
+
+/* Ocultar el checkbox real para que no se vea feo */
+.checkbox-oculto { display: none; }
+
+/* Estilo base del botón */
+.btn-estilizado {
+    padding: 10px 20px;
+    background-color: #d1d5db; /* Color cuando está "deshabilitado" */
+    color: #9ca3af;
+    border: none;
+    border-radius: 6px;
+    cursor: not-allowed;
+}
+
+/* Magia CSS: Si el checkbox NO está marcado, el botón sigue deshabilitado */
+/* Usamos el selector ~ para apuntar al botón después del checkbox */
+.checkbox-oculto:not(:checked) ~ .btn-estilizado {
+    background-color: #d1d5db;
+    cursor: not-allowed;
+}
+
+/* Si el checkbox SÍ está marcado, el botón se activa */
+.checkbox-oculto:checked ~ .btn-estilizado {
+    background-color: #4f46e5; /* Color activo */
+    color: white;
+    cursor: pointer;
+}
