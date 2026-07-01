@@ -18,7 +18,12 @@
         <div class="control-group">
             <label for="player-select">Cobrador:</label>
             <select id="player-select">
-                </select>
+                <option value="0">J. Rodríguez</option>
+                <option value="1">L. Díaz</option>
+                <option value="2">J. Arias</option>
+                <option value="3">R. Ríos</option>
+                <option value="4">J. Durán</option>
+            </select>
         </div>
         <div class="control-group">
             <label for="target-select">Zona de Definición:</label>
@@ -36,11 +41,27 @@
     <div class="message-board" id="message-board">¡Inicia el partido! Tira Colombia.</div>
 
     <div class="stadium-wrapper">
-        <div class="stadium-pitch">
+        <div class="stadium-pitch" dir="ltr">
             <div class="player-lineup" id="active-player-display">
-                <div class="player-card col-theme" id="player-card">
-                    <img id="player-img" src="https://ui-avatars.com/api/?name=James+R&background=f1c40f" class="player-img">
-                    <span class="player-name" id="player-name">10. J. Rodríguez</span>
+                <div class="player-card col-theme selected-kicker" data-index="0">
+                    <img src="https://ui-avatars.com/api/?name=James+R&background=f1c40f&color=000&bold=true" class="player-img" alt="James">
+                    <span class="player-name">10. J. Rodríguez</span>
+                </div>
+                <div class="player-card col-theme" data-index="1">
+                    <img src="https://ui-avatars.com/api/?name=Luis+D&background=f1c40f&color=000&bold=true" class="player-img" alt="Lucho">
+                    <span class="player-name">07. L. Díaz</span>
+                </div>
+                <div class="player-card col-theme" data-index="2">
+                    <img src="https://ui-avatars.com/api/?name=Jhon+A&background=f1c40f&color=000&bold=true" class="player-img" alt="Arias">
+                    <span class="player-name">11. J. Arias</span>
+                </div>
+                <div class="player-card col-theme" data-index="3">
+                    <img src="https://ui-avatars.com/api/?name=Richard+R&background=f1c40f&color=000&bold=true" class="player-img" alt="Ríos">
+                    <span class="player-name">06. R. Ríos</span>
+                </div>
+                <div class="player-card col-theme" data-index="4">
+                    <img src="https://ui-avatars.com/api/?name=Jhon+D&background=f1c40f&color=000&bold=true" class="player-img" alt="Durán">
+                    <span class="player-name">19. J. Durán</span>
                 </div>
             </div>
 
@@ -51,7 +72,7 @@
             <div class="goal-container">
                 <div class="goal-mesh">
                     <div class="goalkeeper" id="goalkeeper">
-                        <img src="https://ui-avatars.com/api/?name=Mike+M&background=0984e3&color=fff" class="gk-img">
+                        <img src="https://ui-avatars.com/api/?name=Mike+M&background=0984e3&color=fff&bold=true" class="gk-img" alt="Maignan">
                         <span>M. Maignan</span>
                     </div>
                 </div>

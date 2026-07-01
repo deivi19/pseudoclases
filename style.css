@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Reset y Entorno General
+   Reset y Entorno General (Transmisión de TV)
    ========================================================================== */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: radial-gradient(circle at center, #1a1e23 0%, #080a0c 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at center, #11141a 0%, #050608 100%);
     color: #fff;
     margin: 0;
     padding: 20px;
@@ -14,192 +14,170 @@ body {
     min-height: 100vh;
 }
 
+/* Marcador Estilo DIRECTV / EA Sports */
+.score-container {
+    display: flex;
+    gap: 35px;
+    background: linear-gradient(180deg, rgba(16, 20, 28, 0.9) 0%, rgba(8, 10, 15, 0.95) 100%);
+    padding: 14px 40px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.team-score { font-size: 14px; color: #ced6e0; }x
+.team-score span { font-size: 22px; color: #ffa502; margin-left: 8px;}
+.round-indicator { color: #ff4757; font-size: 14px; text-transform: uppercase;}
+
 /* ==========================================================================
-   Panel de Control (Estilo Transmisión de TV)
+   Panel de Control Moderna
    ========================================================================== */
 .dashboard {
-    background: linear-gradient(135deg, rgba(20, 25, 30, 0.9), rgba(10, 15, 20, 0.95));
-    backdrop-filter: blur(15px);
-    padding: 20px 35px;
-    border-radius: 16px;
+    background: rgba(20, 24, 33, 0.85);
+    backdrop-filter: blur(20px);
+    padding: 20px 40px;
+    border-radius: 20px;
     margin-bottom: 25px;
     display: flex;
-    gap: 25px;
+    gap: 30px;
     align-items: flex-end;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
     z-index: 100;
 }
 
 .control-group { display: flex; flex-direction: column; gap: 8px; }
-.control-group label { font-size: 13px; font-weight: 700; color: #f1c40f; text-transform: uppercase; letter-spacing: 0.5px;}
-select { padding: 12px; border-radius: 8px; background: #1e272e; color: white; border: 1px solid #485460; cursor: pointer; font-size: 14px; outline: none;}
-select:focus { border-color: #f1c40f; }
+.control-group label { font-size: 11px; font-weight: 800; color: #ffa502; text-transform: uppercase; letter-spacing: 1px;}
+select { padding: 12px 20px; border-radius: 10px; background: #161b26; color: white; border: 1px solid #2f3542; cursor: pointer; font-size: 14px; outline: none; font-weight: 600;}
+select:focus { border-color: #ffa502; }
 
 button {
-    background: linear-gradient(135deg, #e74c3c, #c0392b);
-    color: white; font-weight: bold; font-size: 15px; padding: 14px 30px; 
-    border: none; border-radius: 8px; cursor: pointer; 
-    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4); text-transform: uppercase;
+    background: linear-gradient(135deg, #ff4757, #ff6b81);
+    color: white; font-weight: 800; font-size: 14px; padding: 14px 35px; 
+    border: none; border-radius: 10px; cursor: pointer; 
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4); text-transform: uppercase;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-button:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 25px rgba(231, 76, 60, 0.6); }
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255, 71, 87, 0.6); }
+button:disabled { background: #2f3542; color: #747d8c; cursor: not-allowed; box-shadow: none; transform: none; }
 
 .message-board {
-    font-size: 22px; font-weight: 900; padding: 15px 30px; border-radius: 8px; margin-bottom: 20px; text-align: center; width: 650px;
-    transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+    font-size: 18px; font-weight: 800; padding: 16px 40px; border-radius: 12px; margin-bottom: 25px; text-align: center; width: 600px;
+    background: rgba(10, 12, 18, 0.95); border: 1px solid rgba(255,165,0,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.6);
 }
-.message-board:empty { opacity: 0; transform: scaleY(0); height: 0; padding: 0; margin: 0; }
-.message-board:not(:empty) { opacity: 1; transform: scaleY(1); background: rgba(0,0,0,0.85); border: 2px solid #f1c40f; box-shadow: 0 0 30px rgba(241, 196, 15, 0.3); }
 
 /* ==========================================================================
-   Motor 3D del Campo (Césped Profesional y Luces)
+   Campo de Juego Rediseñado (Simulación Real 3D)
    ========================================================================== */
 .stadium-wrapper {
-    perspective: 1400px;
+    perspective: 1200px;
 }
 
-.stadium-pitch[dir="ltr"] {
+.stadium-pitch {
     display: flex; flex-direction: row; justify-content: space-between; align-items: center;
-    width: 1050px; height: 550px;
-    transform: rotateX(28deg); transform-style: preserve-3d;
-    
-    /* Multicapa: Franjas de césped + Iluminación de estadio nocturno */
+    width: 980px; height: 480px;
+    transform: rotateX(24deg); transform-style: preserve-3d;
     background: 
-        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 90%, rgba(255,255,255,0.15) 0%, transparent 40%),
-        repeating-linear-gradient(90deg, #1b7a3d 0px, #1b7a3d 60px, #186a34 60px, #186a34 120px);
-    
-    border: 6px solid #dfe4ea;
-    border-radius: 12px; padding: 30px; position: relative;
-    box-shadow: 0 60px 120px rgba(0,0,0,0.9), inset 0 0 100px rgba(0,0,0,0.7);
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08), transparent 60%),
+        repeating-linear-gradient(90deg, #1e8449 0px, #1e8449 50px, #196f3d 50px, #196f3d 100px);
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 16px; padding: 30px; position: relative;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.9);
 }
 
-/* Área de penal dibujada en el césped */
+/* Líneas de área */
 .stadium-pitch::after {
-    content: ''; position: absolute; right: 0; top: 18%; width: 220px; height: 64%;
-    border: 5px solid rgba(255,255,255,0.8); border-right: none; box-sizing: border-box;
-}
-/* Medialuna del área */
-.stadium-pitch::before {
-    content: ''; position: absolute; right: 220px; top: 35%; width: 80px; height: 30%;
-    border: 5px solid rgba(255,255,255,0.8); border-radius: 100% 0 0 100%;
-    border-right: none; box-sizing: border-box;
+    content: ''; position: absolute; right: 0; top: 15%; width: 160px; height: 70%;
+    border: 4px solid rgba(255,255,255,0.7); border-right: none; box-sizing: border-box;
 }
 
 /* ==========================================================================
-   Diseño de Jugadores (Tema Colombia)
+   Alineación y Tarjetas de Jugadores (Efecto Hover Premium)
    ========================================================================== */
 .player-lineup {
-    display: flex; flex-direction: column; gap: 14px;
-    transform: translateZ(40px);
+    display: flex; flex-direction: column; gap: 8px;
+    transform: translateZ(30px);
 }
 
 .player-card {
-    background: rgba(20, 25, 30, 0.85);
-    backdrop-filter: blur(5px);
-    border: 2px solid #34495e;
-    border-radius: 12px; width: 140px; padding: 10px;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    box-shadow: 0 15px 25px rgba(0,0,0,0.6);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(15, 20, 30, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px; width: 140px; padding: 6px 12px;
+    display: flex; flex-direction: row; align-items: center; gap: 12px;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     position: relative;
-    overflow: hidden;
 }
 
-/* Detalle Tricolor en la parte superior de la tarjeta */
 .player-card::before {
-    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-    background: linear-gradient(90deg, #f1c40f 50%, #2980b9 50%, #2980b9 75%, #c0392b 75%);
+    content: ''; position: absolute; left: 0; top: 15%; width: 3px; height: 70%;
+    background: #ffa502; border-radius: 0 4px 4px 0; opacity: 0; transition: 0.3s;
 }
 
-.player-img {
-    width: 65px; height: 65px; border-radius: 50%; object-fit: cover;
-    border: 3px solid #f1c40f; margin-bottom: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-}
+.player-img { width: 35px; height: 35px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); transition: 0.3s;}
+.player-name { font-size: 11px; font-weight: 700; color: #a4b0be; }
 
-.player-name { font-size: 13px; font-weight: 800; color: #ecf0f1; text-shadow: 1px 1px 3px #000; }
-
-/* Selección Activa */
-.player-card:nth-child(1 of .selected-kicker) {
-    transform: scale(1.15) translateX(30px);
-    border-color: #f1c40f !important;
-    background: rgba(41, 128, 185, 0.3);
-    box-shadow: 0 0 30px rgba(241, 196, 15, 0.4) !important;
+/* Tarjeta Seleccionada (Brillo Amarillo Neón) */
+.player-card.selected-kicker {
+    transform: scale(1.08) translateX(20px);
+    border-color: rgba(255, 165, 0, 0.6);
+    background: linear-gradient(90deg, rgba(255, 165, 0, 0.15) 0%, rgba(15,20,30,0.9) 100%);
+    box-shadow: -10px 10px 25px rgba(0,0,0,0.5);
 }
+.player-card.selected-kicker::before { opacity: 1; }
+.player-card.selected-kicker .player-img { border-color: #ffa502; transform: scale(1.1); }
+.player-card.selected-kicker .player-name { color: #fff; }
 
 /* ==========================================================================
-   Balón Oficial 3D
+   Balón Oficial y Animación de Tiro Calibrada
    ========================================================================== */
 .penalty-area {
     position: absolute; left: 40%; top: 50%;
     transform: translate(-50%, -50%) translateZ(15px);
 }
 
-.ball:only-child {
-    width: 40px; height: 40px; border-radius: 50%;
-    position: absolute; z-index: 50;
-    background: radial-gradient(circle at 35% 35%, #fff 0%, #e0e0e0 30%, #7f8fa6 80%, #2f3640 100%);
-    box-shadow: -8px 15px 20px rgba(0,0,0,0.7);
-    transition: all 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+.ball {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #dcdde1 40%, #718093 90%);
+    box-shadow: -5px 10px 12px rgba(0,0,0,0.6);
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Marca del punto penal debajo del balón */
 .penalty-area::after {
-    content: ''; position: absolute; width: 12px; height: 12px;
+    content: ''; position: absolute; width: 8px; height: 8px;
     background: #fff; border-radius: 50%; top: 50%; left: 50%;
-    transform: translate(-50%, -50%); z-index: 1;
+    transform: translate(-50%, -50%); z-index: -1; opacity: 0.6;
 }
+
+/* Animaciones del Tiro al Arco (Misma Profundidad Z) */
+.ball.shoot-top-left     { transform: translate(410px, -115px) scale(0.55); }
+.ball.shoot-top-right    { transform: translate(410px, -15px) scale(0.55); }
+.ball.shoot-center       { transform: translate(410px, -65px) scale(0.55); }
+.ball.shoot-bottom-left  { transform: translate(410px, -105px) scale(0.55); }
+.ball.shoot-bottom-right { transform: translate(410px, -25px) scale(0.55); }
 
 /* ==========================================================================
-   Portería Profesional y Arquero (Tema Francia)
+   Arco Profesional y Portero
    ========================================================================== */
-.goal-container { width: 280px; height: 360px; transform: translateZ(60px); }
+.goal-container { width: 130px; height: 210px; transform: translateZ(40px); margin-right: 30px;}
 
 .goal-mesh {
     width: 100%; height: 100%;
-    border-left: 14px solid #f5f6fa; border-top: 14px solid #f5f6fa; border-bottom: 14px solid #f5f6fa;
-    border-radius: 8px 0 0 8px; position: relative;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr;
-    
-    /* Textura de red de alta definición */
+    border-left: 6px solid #f5f6fa; border-top: 6px solid #f5f6fa; border-bottom: 6px solid #f5f6fa;
+    position: relative;
     background-image: 
-        linear-gradient(135deg, rgba(255,255,255,0.5) 1px, transparent 1px),
-        linear-gradient(-135deg, rgba(255,255,255,0.5) 1px, transparent 1px);
-    background-size: 16px 16px;
-    box-shadow: inset 30px 0 60px rgba(0,0,0,0.8), -10px 10px 30px rgba(0,0,0,0.6);
+        linear-gradient(45deg, rgba(255,255,255,0.15) 1px, transparent 1px), 
+        linear-gradient(-45deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 8px 8px;
+    box-shadow: inset 15px 0 30px rgba(0,0,0,0.5);
 }
 
-.goalkeeper:only-of-type {
-    position: absolute; left: -25px; top: 38%;
+.goalkeeper {
+    position: absolute; left: -22px; top: 32%;
     display: flex; flex-direction: column; align-items: center;
-    transition: all 0.35s ease-out; z-index: 10;
+    transition: all 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.1);
 }
 
-.gk-img {
-    width: 75px; height: 75px; border-radius: 50%; border: 4px solid #0984e3;
-    box-shadow: 0 12px 20px rgba(0,0,0,0.6);
-}
-
-.goalkeeper span {
-    background: #0984e3; color: #fff; font-weight: 800; font-size: 12px;
-    padding: 3px 10px; border-radius: 12px; margin-top: -12px; z-index: 2;
-    border: 1px solid #fff;
-}
-
-/* Zonas de impacto interactivas */
-.shoot-target { opacity: 0; transition: opacity 0.3s; cursor: crosshair; }
-.goal-mesh:hover .shoot-target { opacity: 0.2; }
-.shoot-target:first-of-type { background-color: #e84118; }
-.shoot-target:nth-of-type(2) { background-color: #4cd137; }
-.shoot-target:nth-last-of-type(2) { background-color: #fbc531; }
-.shoot-target:last-of-type { background-color: #00a8ff; }
-
-/* ==========================================================================
-   Física de Disparo (Coordenadas calibradas para la nueva escala)
-   ========================================================================== */
-.ball.shoot-top-left     { transform: translate(450px, -130px) scale(0.45); }
-.ball.shoot-top-right    { transform: translate(580px, -130px) scale(0.45); }
-.ball.shoot-center       { transform: translate(515px, 0px) scale(0.45); }
-.ball.shoot-bottom-left  { transform: translate(450px, 130px) scale(0.45); }
-.ball.shoot-bottom-right { transform: translate(580px, 130px) scale(0.45); }
+.gk-img { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #00a8ff; box-shadow: 0 8px 15px rgba(0,0,0,0.4); }
+.goalkeeper span { background: #00a8ff; color: #fff; font-size: 10px; padding: 2px 8px; border-radius: 20px; margin-top: -6px; font-weight: 800; border: 1px solid #fff;}

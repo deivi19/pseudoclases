@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cp - Panel de Administración & Perfil</title>
+  <link rel="stylesheet" href="pagina.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">cp</span>
+        <h3>Control Panel</h3>
+      </div>
+      <nav class="sidebar-menu">
+        <ul>
+          <li class="active"><a href="#"><i class="fa-solid fa-chart-pie"></i> Vista General</a></li>
+          <li><a href="#"><i class="fa-solid fa-user"></i> Mi Perfil</a></li>
+          <li><a href="#"><i class="fa-solid fa-folder-tree"></i> Proyectos</a></li>
+          <li><a href="#"><i class="fa-solid fa-envelope"></i> Mensajes <span class="badge-count">3</span></a></li>
+          <li><a href="#"><i class="fa-solid fa-gear"></i> Configuración</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Versión 2026.1</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <header class="dashboard-navbar">
+        <div class="nav-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Buscar proyectos, métricas...">
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn"><i class="fa-regular fa-bell"></i></button>
+          <div class="nav-avatar-mini">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="Mini">
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-window">
+        
+        <section class="profile-hero">
+          <div class="avatar-showcase">
+            <div class="avatar-preview preview-before" data-label="Before">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&blur=5&auto=format&fit=crop&q=40" alt="Antes">
+            </div>
+            <div class="avatar-preview preview-after" data-label="After">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Después">
+            </div>
+          </div>
+
+          <div class="user-details">
+            <h2>Alex Silva</h2>
+            <p class="user-location"><i class="fa-solid fa-location-dot"></i> San José, Juacano</p>
+            <p class="user-bio">Frontend Architect especializado en crear conjuntos de interfaces interactivas de alto rendimiento y maquetación con gradientes tridimensionales.</p>
+            
+            <ul class="stats-counter-list">
+              <li>
+                <i class="fa-solid fa-users icon-teal"></i>
+                <div><strong>332</strong><span>Seguidores</span></div>
+              </li>
+              <li>
+                <i class="fa-solid fa-cubes icon-purple"></i>
+                <div><strong>22</strong><span>Proyectos</span></div>
+              </li>
+              <li>
+                <i class="fa-solid fa-star icon-gold"></i>
+                <div><strong>4.0 ★</strong><span>Calificación</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cta-actions">
+            <button class="btn btn-teal">Seguir</button>
+            <button class="btn btn-purple" id="openContactModal">Contactar</button>
+          </div>
+        </section>
+
+        <h3 class="section-title">Información Destacada</h3>
+
+        <div class="lists-grid">
+          
+          <div class="grid-card card-teal">
+            <div class="card-header"><i class="fa-solid fa-star"></i> Habilidades</div>
+            <ul class="content-list">
+              <li><i class="fa-solid fa-briefcase"></i> Mac y Diseño</li>
+              <li><i class="fa-solid fa-chart-pie"></i> Segmentación</li>
+              <li><i class="fa-solid fa-lightbulb"></i> Python</li>
+              <li><i class="fa-solid fa-message"></i> SMS</li>
+              <li><i class="fa-solid fa-envelope"></i> Core System</li>
+            </ul>
+          </div>
+
+          <div class="grid-card card-purple">
+            <div class="card-header"><i class="fa-solid fa-folder-open"></i> Proyectos actuales</div>
+            <ul class="content-list">
+              <li><i class="fa-solid fa-suitcase"></i> <div><strong>Proyecto actual 1</strong><p>Gerente de proyectos</p></div></li>
+              <li><i class="fa-solid fa-suitcase"></i> <div><strong>Proyecto actual 2</strong><p>Gerente de proyectos</p></div></li>
+              <li><i class="fa-solid fa-suitcase"></i> <div><strong>Proyecto actual 3</strong><p>Gerente de proyectos</p></div></li>
+            </ul>
+          </div>
+
+          <div class="grid-card card-dark-purple">
+            <div class="card-header"><i class="fa-solid fa-trophy"></i> Logros</div>
+            <ul class="content-list">
+              <li><i class="fa-solid fa-award"></i> <div><strong>Trofeo de Oro</strong><p>33 resultados</p></div></li>
+              <li><i class="fa-solid fa-award"></i> <div><strong>Trofeo de Plata</strong><p>32 resultados</p></div></li>
+            </ul>
+          </div>
+
+          <div class="grid-card card-blue">
+            <div class="card-header"><i class="fa-solid fa-bolt"></i> Actividad reciente</div>
+            <ul class="content-list">
+              <li><i class="fa-solid fa-bolt"></i> <div><strong>Activo a completado</strong><p>Hace 1 hora</p></div></li>
+              <li><i class="fa-solid fa-bolt"></i> <div><strong>Recién completado</strong><p>Hace 24 horas</p></div></li>
+            </ul>
+            <a href="#" class="view-more-link">Ver más</a>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="closeContactModal">&times;</button>
+      <h4>Formulario de Contacto Directo</h4>
+      <p>Envía un mensaje rápido al panel de Alex Silva.</p>
+      <form class="modal-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label>Asunto del Mensaje</label>
+          <input type="text" placeholder="Ej. Solicitud de consultoría...">
+        </div>
+        <button class="btn btn-purple btn-full">Enviar Mensaje</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script1.js"></script>
+</body>
+</html>

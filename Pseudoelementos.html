@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mega Demo de Pseudoelementos CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Gran Guía Práctica de Pseudoelementos CSS</h1>
+    <p>Explora el comportamiento de cada sección en un entorno limpio y claro.</p>
+  </header>
+
+  <main>
+    <section class="tarjeta-ejemplo">
+      <h2>1. ::before</h2>
+      <p class="alerta">Este es un mensaje de advertencia importante.</p>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>2. ::after</h2>
+      <a href="#" class="enlace">Leer más</a>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>3. ::first-line</h2>
+      <p class="articulo">Este es un párrafo bastante largo. La primera línea se verá completamente diferente al resto del texto, lo cual es un recurso excelente para diseño editorial en la web. Si cambias el tamaño de la ventana del navegador, verás cómo cambian dinámicamente las palabras afectadas según el ancho de la pantalla.</p>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>4. ::first-letter</h2>
+      <p class="historia">Había una vez en un lugar muy lejano, un desarrollador que dominaba CSS a la perfección y lograba interfaces hermosas...</p>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>5. ::selection</h2>
+      <p class="texto-seleccionable">Selecciona este fragmento de texto con tu mouse o arrastrando el dedo para observar el color de fondo personalizado.</p>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>6. ::target-text</h2>
+      <p>Para probar este pseudoelemento, el navegador debe resaltar texto mediante un fragmento de URL de búsqueda. <mark>Este texto simula la selección nativa por destino de fragmento.</mark></p>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>7. ::part y 8. ::slotted (Web Components)</h2>
+      <script>
+        class MiComponente extends HTMLElement {
+          constructor() {
+            super();
+            const shadow = this.attachShadow({ mode: 'open' });
+            shadow.innerHTML = `
+              <style>
+                ::slotted([slot="titulo"]) {
+                  font-family: sans-serif;
+                  color: #8e44ad;
+                  font-size: 1.3rem;
+                  display: block;
+                  margin-bottom: 10px;
+                  font-weight: 600;
+                }
+              </style>
+              <div>
+                <slot name="titulo"></slot>
+                <button part="boton-buscar">Botón interno (Shadow DOM)</button>
+              </div>
+            `;
+          }
+        }
+        customElements.define('mi-componente', MiComponente);
+      </script>
+
+      <mi-componente>
+        <span slot="titulo">Título inyectado a través de un Slot</span>
+      </mi-componente>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>9. ::marker</h2>
+      <ul class="lista-custom">
+        <li>Primer elemento de la lista</li>
+        <li>Segundo elemento de la lista</li>
+        <li>Tercer elemento de la lista</li>
+      </ul>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>10. ::backdrop</h2>
+      <p>Haz clic en el botón para abrir el diálogo nativo y observar el fondo translúcido detrás de él:</p>
+      <button class="btn-comun" onclick="document.getElementById('miModal').showModal()">Abrir Ventana Modal</button>
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>11. ::placeholder</h2>
+      <input type="text" class="campo-texto" placeholder="Escribe tu correo aquí...">
+    </section>
+
+    <section class="tarjeta-ejemplo">
+      <h2>12. ::file-selector-button</h2>
+      <input type="file" class="subidor-archivos">
+    </section>
+
+    <section class="tarjeta-ejemplo seccion-transicion">
+      <h2>13 al 17. API de View Transitions</h2>
+      <p>Haz clic en el botón inferior para activar la transición de vistas y disparar el árbol de pseudoelementos:<br> 
+      <code>::view-transition</code>, <code>::view-transition-group</code>, <code>::view-transition-image-pair</code>, <code>::view-transition-old</code> y <code>::view-transition-new</code>.</p>
+      
+      <button id="btn-cambiar" class="btn-comun btn-transicion">Cambiar Estado (View Transition)</button>
+
+      <div class="contenedor-caja">
+        <div id="caja-animada" class="estado-A"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="miModal">
+    <div class="modal-contenido">
+      <h3>Ventana Modal Activa</h3>
+      <p>El fondo oscuro de la pantalla está estilizado exclusivamente con el pseudoelemento ::backdrop sin difuminar ni romper el diseño claro del fondo.</p>
+      <button class="btn-comun btn-cerrar-modal" onclick="document.getElementById('miModal').close()">Cerrar Modal</button>
+    </div>
+  </dialog>
+
+  <script>
+    const boton = document.getElementById('btn-cambiar');
+    const caja = document.getElementById('caja-animada');
+
+    boton.addEventListener('click', () => {
+      if (!document.startViewTransition) {
+        intercambiarClases();
+        return;
+      }
+
+      document.startViewTransition(() => {
+        intercambiarClases();
+      });
+    });
+
+    function intercambiarClases() {
+      if (caja.classList.contains('estado-A')) {
+        caja.classList.remove('estado-A');
+        caja.classList.add('estado-B');
+      } else {
+        caja.classList.remove('estado-B');
+        caja.classList.add('estado-A');
+      }
+    }
+  </script>
+
+  <div class="editor-container">
+    <h2>Editor de Texto con Corrección</h2>
+    <p class="instruction">Haz clic abajo y escribe algo con mala ortografía (por ejemplo: <em>"Teorema de Cuentos"</em> en lugar de <em>"Teorema de Tales"</em>) para ver el efecto.</p>
+    
+    <!-- El atributo spellcheck="true" es clave aquí -->
+    <div class="text-box" contenteditable="true" spellcheck="true">
+      Este texto tiene una falta de ortografía adrede para probar el código: ¡Hola mundo, esta palabra de aquí está ecrita de forma incorrecta!
+    </div>
+  </div>
+
+  <ul class="enlaces-utiles">
+  <li><a href="https://github.com/tu-usuario">Ver mi GitHub</a></li>
+  <li><a href="/descargas/manual-usuario.pdf">Descargar Manual (PDF)</a></li>
+  <li><a href="https://google.com/search?q=css">Buscar en Google</a></li>
+</ul>
+
+
+<div class="contenedor">
+  <h1>Título Principal</h1>
+  
+  <p>Párrafo 1 (Inmediatamente después del h1)</p>
+  <span>Un texto intermedio (no es un párrafo)</span>
+  <p>Párrafo 2 (Está después, pero no pegado al h1)</p>
+  <p>Párrafo 3 (Está más abajo)</p>
+</div>
+
+
+</body>
+</html>

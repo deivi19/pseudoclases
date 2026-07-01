@@ -1,0 +1,304 @@
+/* PALETA DE COLORES REAL DE LA DIAPOSITIVA */
+:root {
+  --bg-left-panel: #e2e8f0;    /* Un solo color gris plano y continuo para la zona de botones */
+  --bg-right-panel: #b4c6d8;   /* Fondo azul-grisáceo liso para el texto derecho */
+  --blue-button: #008be3;      /* Azul brillante exacto de los botones */
+  --blue-shadow-3d: #01294a;   /* Azul oscuro profundo de la base tridimensional */
+  --white-pure: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ESTRUCTURA DE LA DIAPOSITIVA */
+.slide-container {
+  background-color: var(--white-pure); /* Base superior blanca */
+  width: 100%;
+  max-width: 1024px;
+  height: 640px;
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Barra superior blanca corrida de lado a lado */
+.slide-header {
+  width: 100%;
+  text-align: center;
+  font-size: 2.6rem;
+  color: #23272a;
+  padding: 25px 0 20px 0;
+  background-color: var(--white-pure);
+  font-weight: normal;
+}
+
+.slide-content {
+  display: flex;
+  flex: 1;
+}
+
+/* PANEL IZQUIERDO: Un solo bloque de color gris, sin cortes */
+.panel-left {
+  flex: 1.1;
+  background-color: var(--bg-left-panel); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 30px 50px 30px;
+}
+
+/* PANEL DERECHO: Un solo bloque de color azul-grisáceo */
+.panel-right {
+  flex: 0.9;
+  background-color: var(--bg-right-panel);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 50px;
+}
+
+/* GRILLA DE DISTRIBUCIÓN DE BOTONES */
+.buttons-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.grid-row-top {
+  grid-column: span 2;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.grid-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================
+   🎮 DISEÑO Y ANIMACIÓN DE CADA BOTÓN
+   ========================================== */
+
+/* --- COMPONENTE 1: TARJETA DEL CORAZÓN (Bloque blanco arriba) --- */
+.card-heart {
+  width: 240px;
+  height: 115px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  background-color: var(--white-pure);
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+}
+
+.btn-heart-bottom {
+  background-color: var(--blue-button);
+  color: var(--white-pure);
+  border: none;
+  height: 48px;
+  width: 100%;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.15);
+}
+
+/* --- BOTÓN 2: CLICK ME CON MARCO EXTERNO --- */
+.outer-frame {
+  border: 1px solid #cbd5e1;
+  padding: 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-simple {
+  background-color: var(--blue-button);
+  color: var(--white-pure);
+  border: none;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+  transition: transform 0.05s;
+}
+
+.btn-simple:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+/* --- BOTÓN 3: EFECTO 3D EN EL EJE Y (TECLA FÍSICA RECTA) --- */
+.btn-solid-3d {
+  background-color: var(--blue-button);
+  color: var(--white-pure);
+  border: none;
+  padding: 15px 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px; /* Redondeado idéntico al de la foto de detalle */
+  cursor: pointer;
+  position: relative;
+  transform: translateY(0);
+  
+  /* Sombra sólida sucesiva simulando la base vertical real del botón */
+  box-shadow: 
+    0px 1px 0 var(--blue-shadow-3d),
+    0px 2px 0 var(--blue-shadow-3d),
+    0px 3px 0 var(--blue-shadow-3d),
+    0px 4px 0 var(--blue-shadow-3d),
+    0px 5px 0 var(--blue-shadow-3d),
+    0px 6px 0 var(--blue-shadow-3d),
+    0px 7px 0 var(--blue-shadow-3d),
+    0px 6px 10px rgba(0, 0, 0, 0.15);
+    
+  transition: all 0.04s ease-in-out;
+}
+
+.btn-solid-3d:active {
+  transform: translateY(5px);
+  box-shadow: 
+    0px 1px 0 var(--blue-shadow-3d),
+    0px 2px 0 var(--blue-shadow-3d);
+}
+
+/* --- BOTÓN 4: CON FLECHA EN CÍRCULO --- */
+.btn-arrow {
+  position: relative;
+  width: 155px;
+  height: 46px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-arrow::after {
+  content: '➔';
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 24px; height: 24px;
+  background-color: var(--white-pure);
+  color: var(--blue-button);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+.btn-arrow .btn-text {
+  position: absolute;
+  inset: 0;
+  background-color: var(--blue-button);
+  color: var(--white-pure);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding-left: 18px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2);
+  transition: transform 0.05s;
+  z-index: 1;
+}
+
+.btn-arrow:active .btn-text {
+  transform: translateY(2px);
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+/* --- BOTÓN 5: SEGMENTADO CON INDICADOR OSCURO '1' --- */
+.btn-segmented {
+  position: relative;
+  width: 175px;
+  height: 48px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-segmented::before {
+  content: attr(data-step);
+  position: absolute;
+  left: 0; top: 0;
+  width: 46px; height: 100%;
+  background-color: #0d233a; /* Azul marino oscuro */
+  color: #50b5ff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-right: 2px solid #061321;
+}
+
+.btn-segmented .btn-text {
+  position: absolute;
+  top: 0; right: 0;
+  width: calc(100% - 46px);
+  height: 100%;
+  background-color: var(--blue-button);
+  color: var(--white-pure);
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.95rem;
+  box-shadow: inset 0 -4px 0 #005a9c;
+  transition: transform 0.05s ease;
+}
+
+.btn-segmented:active .btn-text {
+  transform: translateY(2px);
+  box-shadow: inset 0 -2px 0 #005a9c;
+}
+
+/* TEXTOS DEL PANEL DERECHO */
+.branding-box h1 {
+  font-size: 3.4rem;
+  color: #1d4ed8;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.branding-box p {
+  font-size: 1.35rem;
+  color: #475569;
+  font-weight: bold;
+  margin-top: 4px;
+  letter-spacing: 0.4px;
+}

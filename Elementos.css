@@ -1,0 +1,371 @@
+/* --- ESTILOS GENERALES (LIGHT MODE) --- */
+:root {
+  color-scheme: light; /* Fuerza al navegador a renderizar en modo claro */
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  color: #2c3e50;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: #f8f9fa; /* Fondo gris claro e impecable */
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  color: #1a252f;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* Estructura de bloques limpios independientes */
+.tarjeta-ejemplo {
+  background-color: #ffffff;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.tarjeta-ejemplo h2 {
+  margin-top: 0;
+  color: #2980b9;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+/* Botones con estilo moderno */
+.btn-comun {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-comun:hover {
+  background-color: #2980b9;
+}
+
+.btn-comun:active {
+  transform: scale(0.98);
+}
+
+/* --- 1. ::before --- */
+.alerta::before {
+  content: "⚠️ ¡ATENCIÓN! ";
+  font-weight: bold;
+  color: #e67e22;
+}
+
+/* --- 2. ::after --- */
+.enlace {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.enlace::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.enlace:hover::after {
+  transform: translateX(6px);
+}
+
+/* --- 3. ::first-line --- */
+.articulo::first-line {
+  font-weight: bold;
+  color: #2c3e50;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- 4. ::first-letter --- */
+.historia::first-letter {
+  font-size: 3.5rem;
+  font-weight: bold;
+  float: left;
+  margin-right: 12px;
+  color: #e74c3c;
+  line-height: 0.85;
+}
+
+/* --- 5. ::selection --- */
+.texto-seleccionable::selection {
+  background-color: #2ecc71;
+  color: #ffffff;
+}
+
+/* --- 6. ::target-text --- */
+::target-text {
+  background-color: red;
+  color: green;
+}
+
+/* --- 7. ::part --- */
+mi-componente::part(boton-buscar) {
+  background-color: #34495e;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+mi-componente::part(boton-buscar):hover {
+  background-color: #2c3e50;
+}
+
+/* --- 9. ::marker --- */
+.lista-custom li::marker {
+  color: #e67e22;
+  font-size: 1.1rem;
+  content: "✦ ";
+}
+
+/* --- 10. ESTILOS MODAL Y ::BACKDROP (Corregido y fuera de las tarjetas) --- */
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  background: white;
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal-contenido {
+  padding: 30px;
+  text-align: center;
+}
+
+.btn-cerrar-modal {
+  background-color: #e74c3c;
+  margin-top: 15px;
+}
+
+.btn-cerrar-modal:hover {
+  background-color: #c0392b;
+}
+
+/* Transparencia oscura limpia sin alterar el light mode de atrás */
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4); 
+}
+
+/* --- 11. ::placeholder --- */
+.campo-texto {
+  padding: 12px;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.campo-texto:focus {
+  border-color: #3498db;
+}
+
+.campo-texto::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* --- 12. ::file-selector-button --- */
+.subidor-archivos::file-selector-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 15px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.subidor-archivos::file-selector-button:hover {
+  background-color: #c0392b;
+}
+
+
+/* ==========================================================================
+   VIEW TRANSITIONS (13 al 17)
+   ========================================================================== */
+
+::view-transition {
+  background-color: transparent;
+}
+
+.seccion-transicion {
+  background-color: #ffffff;
+}
+
+.btn-transicion {
+  background-color: #9b59b6;
+}
+
+.btn-transicion:hover {
+  background-color: #8e44ad;
+}
+
+.contenedor-caja {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  margin-top: 20px;
+  background-color: #f1f5f9;
+}
+
+#caja-animada {
+  view-transition-name: mi-caja-transicion;
+}
+
+.estado-A {
+  width: 80px;
+  height: 80px;
+  background-color: #e74c3c;
+  border-radius: 8px;
+}
+
+.estado-B {
+  width: 150px;
+  height: 150px;
+  background-color: #2ecc71;
+  border-radius: 50%;
+}
+
+::view-transition-group(mi-caja-transicion) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+::view-transition-image-pair(mi-caja-transicion) {
+  isolation: isolate;
+}
+
+::view-transition-old(mi-caja-transicion) {
+  animation: salida-vieja 0.6s forwards;
+}
+
+::view-transition-new(mi-caja-transicion) {
+  animation: entrada-nueva 0.6s forwards;
+}
+
+@keyframes salida-vieja {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes entrada-nueva {
+  from { opacity: 0; transform: scale(1.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.editor-container {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+}
+
+h2 {
+  margin-top: 0;
+  color: #38bdf8;
+}
+
+.instruction {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.text-box {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 120px;
+  outline: none;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.text-box:focus {
+  border-color: #38bdf8;
+}
+
+/* --- ESTILO PARA EL ERROR ORTOGRÁFICO --- */
+::spelling-error {
+  background-color: rgba(239, 68, 68, 0.3); /* Fondo rojo translúcido */
+  color: #f43f5e; /* Texto rojo brillante */
+  text-decoration: underline wavy #f43f5e; /* Línea ondulada personalizada */
+}
+
+/* 1. Si empieza con https, le ponemos un icono de sitio seguro (usando ::before) */
+.enlaces-utiles a[href^="https://"]::before {
+  content: "🔒 ";
+}
+
+/* 2. Si termina en .pdf, lo pintamos de rojo y le añadimos un icono de documento */
+.enlaces-utiles a[href$=".pdf"] {
+  color: #dc2626;
+}
+.enlaces-utiles a[href$=".pdf"]::after {
+  content: " 📄";
+}
+
+/* 3. Si contiene la palabra "github" en cualquier parte, cambia el color al tema oscuro */
+.enlaces-utiles a[href*="github"] {
+  color: #24292e;
+  text-decoration: underline;
+}
+
+/* --- Usando el operador + --- */
+h1 + p {
+  /* Esto SOLO aplicará al "Párrafo 1" porque es el único pegado al h1 */
+  background-color: #ecfeff; 
+  color: #0891b2;
+}
+
+/* --- Usando el operador ~ --- */
+h1 ~ p {
+  /* Esto aplicará al Párrafo 1, Párrafo 2 y Párrafo 3, 
+     porque todos son hermanos que van después del h1 */
+  border-left: 3px solid #7f00ff;
+  padding-left: 10px;
+}
